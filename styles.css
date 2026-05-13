@@ -1,0 +1,85 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+#timeline-container {
+  width: 100%;
+  height: calc(100vh - 96px);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+chronos-timeline {
+  display: block;
+  width: 100%;
+  min-height: 900px;
+
+  --chronos-background: #000;
+  --chronos-text: #fff;
+  --chronos-grid: #222;
+
+  --chronos-color-red-rgb: 239, 68, 68;
+  --chronos-color-blue-rgb: 59, 130, 246;
+  --chronos-color-cyan-rgb: 6, 182, 212;
+  --chronos-color-orange-rgb: 249, 115, 22;
+  --chronos-color-green-rgb: 34, 197, 94;
+  --chronos-color-purple-rgb: 168, 85, 247;
+
+  --chronos-opacity: 0.22;
+}
+
+/* Connector lines */
+.vis-background .vis-item.vis-line {
+  background-color: #666 !important;
+  border-left: 2px solid #666 !important;
+  opacity: 1 !important;
+}
+
+.vis-background .vis-item.vis-line:hover {
+  border-left-color: white !important;
+  box-shadow:
+    0 0 4px rgba(255, 255, 255, 0.7),
+    0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.vis-item {
+  transition:
+    transform 120ms ease,
+    filter 120ms ease;
+}
+
+.vis-item:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+  z-index: 1000;
+}

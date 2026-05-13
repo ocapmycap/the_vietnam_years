@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Vietnam Timeline</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Chronos -->
+  <script src="https://unpkg.com/chronos-timeline-md@latest/dist/iife-entry.global.js"></script>
+
+</head>
+
+<body>
+
+<div class="page">
+  <div id="timeline-container"></div>
+</div>
+
+<script>
+  async function loadTimeline() {
+    const response = await fetch("./timeline.md");
+
+    if (!response.ok) {
+      throw new Error(`Failed to load timeline.md: ${response.status}`);
+    }
+
+    const markdown = await response.text();
+    const container = document.getElementById("timeline-container");
+
+    ChronosTimeline.attachChronosStyles();
+    ChronosTimeline.renderChronos(container, markdown);
+  }
+
+  loadTimeline().catch(error => {
+    console.error(error);
+    document.body.innerHTML = `
+      <pre style="color:white; padding:24px; white-space:pre-wrap;">
+${error.stack || error.message}
+      </pre>
+    `;
+  });
+</script>
+
+  <script>
+  console.log("ChronosTimeline:", window.ChronosTimeline);
+  console.log("All Chronos-ish globals:",
+    Object.keys(window).filter(key =>
+      key.toLowerCase().includes("chrono")
+    )
+  );
+</script>
+
+</body>
+</html>
